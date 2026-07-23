@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>G7 Smart Table Order</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.92)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            background-attachment: fixed;
+            color: #e6d7c3;
+            min-height: 100vh;
+            padding: 20px 10px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(15, 8, 5, 0.88);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            color: #f7e7ce;
+            font-size: 28px;
+            letter-spacing: 1.5px;
+            margin: 8px 0 4px 0;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        header p { color: #a89580; font-size: 13px; }
+
+        .badge {
+            background: linear-gradient(135deg, #d4af37, #997a15);
+            color: #0d0402;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 11px;
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+
+        /* Table Info Section */
+        .table-info-section {
+            background: rgba(30, 20, 15, 0.7);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-left: 4px solid #d4af37;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 15px;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 13px;
+            color: #d4af37;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            background: rgba(10, 5, 4, 0.9);
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        /* 5 Box Grid Layout Setup */
+        .five-box-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .box {
+            background: rgba(25, 15, 10, 0.85);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .box h3 {
+            color: #d4af37;
+            font-size: 15px;
+            border-bottom: 1px dashed rgba(212, 175, 55, 0.3);
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .middle-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .middle-top-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* Box Items Layout With Small Food Image */
+        .box-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .item-img {
+            width: 55px;
+            height: 55px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            flex-shrink: 0;
+            background: #221510;
+        }
+
+        .item-details { flex-grow: 1; }
+        .item-name-ja { font-weight: 600; font-size: 13px; color: #f7e7ce; }
+        .item-name-ne { font-size: 11px; color: #a89580; }
+        .item-price { color: #d4af37; font-size: 12px; font-weight: 600; }
+
+        .qty-input {
+            width: 44px;
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            background: rgba(10, 5, 4, 0.9);
+            color: #fff;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Order Summary */
+        .order-section {
+            text-align: center;
+            background: rgba(25, 15, 10, 0.95);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+        }
+
+        .total-price { font-size: 20px; font-weight: 600; color: #f7e7ce; margin-bottom: 15px; }
+        .total-price span { color: #2ecc71; font-size: 24px; }
+
+        .btn {
+            display: block;
+            padding: 15px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        @media (max-width: 950px) {
+            .five-box-grid { grid-template-columns: 1fr; }
+            .middle-top-row { grid-template-columns: 1fr; }
+            .table-info-section { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <span class="badge">店内注文 / Table Order</span>
+            <h1>G7 RESTAURANT & BAR</h1>
+            <p>テーブル注文システム (Smart Table Order)</p>
+        </header>
+
+        <!-- Table Info -->
+        <div class="table-info-section">
+            <div class="input-group">
+                <label>テーブル番号 <span style="color:#e74c3c;">*</span></label>
+                <input type="number" id="table-number" placeholder="例: 5" min="1">
+            </div>
+
+            <div class="input-group">
+                <label>お名前 <span style="color:#e74c3c;">*</span></label>
+                <input type="text" id="customer-name" placeholder="例: Ram / Yamada">
+            </div>
+        </div>
+
+        <!-- MAIN 5-BOX MENU GRID WITH SMALL FOOD PHOTOS -->
+        <div class="five-box-grid">
+
+            <!-- 1. LEFT BOX: Nepalese Specials & Momo -->
+            <div class="box">
+                <h3>🥟 ネパール特選・モモ (Momo & Snacks)</h3>
+                
+                <div class="box-menu-item">
+                    <img src="https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=150&q=80" alt="Momo" class="item-img">
+                    <div class="item-details">
+                        <div class="item-name-ja" data-name="スチームモモ (Steam Momo)">スチームモモ</div>
+                        <div class="item-name-ne">स्टिम मःम</div>
+                        <div class="item-price">¥600</div>
+                    </div>
+                    <input type="number" class="qty-input" data-price="600" min="0" value="0" onchange="calculateTotal()">
+                </div>
+
+                <div class="box-menu-item">
+                    <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=150&q=80" alt="Fried Momo" class="item-img">
+                    <div class="item-details">
+                        <div class="item-name-ja" data-name="フライモモ (Fried Momo)">フライモモ</div>
+                        <div class="item-name-ne">फ्राइ मःम</div>
+                        <div class="item-price">¥650</div>
+                    </div>
+                    <input type="number" class="qty-input" data-price="650" min="0" value="0" onchange="calculateTotal()">
+                </div>
+
+                <div class="box-menu-item">
+                    <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=150&q=80" alt="Jhol Momo" class="item-img">
+                    <div class="item-details">
+                        <div class="item-name-ja" data-name="スープモモ (Jhol Momo)">スープモモ</div>
+                        <div class="item-name-ne">झोल मःम</div>
+                        <div class="item-price">¥750</div>
+                    </div>
+                    <input type="number" class="qty-input" data-price="750" min="0" value="0" onchange="calculateTotal()">
+                </div>
+
+                <div class="box-menu-item">
+                    <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=150&q=80" alt="Samosa" class="item-img">
+                    <div class="item-details">
+                        <div class="item-name-ja" data-name="サモサ 2P (Samosa)">サモサ (2P)</div>
+                        <div class="item-name-ne">समोसा (२ वटा)</div>
+                        <div class="item-price">¥500</div>
+                    </div>
+                    <input type="number" class="qty-input" data-price="500" min="0" value="0" onchange="calculateTotal()">
+                </div>
+
+                <div class="box-menu-item">
+                    <img src="https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=150&q=80" alt="Pani Puri" class="item-img">
+                    <div class="item-details">
+                        <div class="item-name-ja" data-name="パニプリ (Pani Puri)">パニプリ (6P)</div>
+                        <div class="item-name-ne">पानी पुरी (६ वटा)</div>
+                        <div class="item-price">¥600</div>
+                    </div>
+                    <input type="number" class="qty-input" data-price="600" min="0" value="0" onchange="calculateTotal()">
+                </div>
+            </div>
+
+            <!-- MIDDLE SECTION -->
+            <div class="middle-container">
+                
+                <div class="middle-top-row">
+                    <!-- 2. MIDDLE TOP-LEFT: Noodles -->
+                    <div class="box">
+                        <h3>🍜 麺類 (Chowmein & Thukpa)</h3>
+
+                        <div class="box-menu-item">
+                            <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=150&q=80" alt="Chowmein" class="item-img">
+                            <div class="item-details">
+                                <div class="item-name-ja" data-name="野菜チャウミン">野菜チャウミン</div>
+                                <div class="item-name-ne">भेज चाउमिन</div>
+                                <div class="item-price">¥550</div>
+                            </div>
+                            <input type="number" class="qty-input" data-price="550" min="0" value="0" onchange="calculateTotal()">
+                        </div>
+
+                        <div class="box-menu-item">
+                            <img src="https://images.unsplash.com/photo-1612927601601-6638404737ce?auto=format&fit=crop&w=150&q=80" alt="Chicken Chowmein" class="item-img">
+                            <div class="item-details">
+                                <div class="item-name-ja" data-name="チキンチャウミン">チキンチャウミン</div>
+                                <div class="item-name-ne">चिकेन चाउमिन</div>
+                                <div class="item-price">¥650</div>
+                            </div>
+                            <input type="number" class="qty-input" data-price="650" min="0" value="0" onchange="calculateTotal()">
+                        </div>
+
+                        <div class="box-menu-item">
+                            <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=150&q=80" alt="Thukpa" class="item-img">
+                            <div class="item-details">
+                                <div class="item-name-ja" data-name="チキントゥクパ">チキントゥクパ</div>
+                                <div class="item-name-ne">चिकेन थुक्पा</div>
+                                <div class="item-price">¥750</div>
+                            </div>
+                            <input type="number" class="qty-input" data-price="750" min="0" value="0" onchange="calculateTotal()">
+                        </div>
+                    </div>
+
+                    <!-- 3. MIDDLE TOP-RIGHT: Grill & Sekuwa -->
+                    <div class="box">
+                        <h3>🍗 焼き物・セクワ (Sekuwa & Grill)</h3>
+
+                        <div class="box-menu-item">
+                            <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=150&q=80" alt="Sekuwa" class="item-img">
+                            <div class="item-details">
+                                <div class="item-name-ja" data-name="チキンセクワ">チキンセクワ</div>
+                                <div class="item-name-ne">चिकेन सेकुवा</div>
+                                <div class="item-price">¥700</div>
+                            </div>
+                            <input type="number" class="qty-input" data-price="700" min="0" value="0" onchange="calculateTotal()">
+                        </div>
+
+                        <div class="box-menu-item">
+                            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=150&q=80" alt="Sukuti" class="item-img">
+                            <div class="item-details">
+                                <div class="item-name-ja" data-name="スクティ (Sukuti)">スクティ</div>
+                                <div class="item-name-ne">सुकुटी</div>
+                                <div class="item-price">¥800</div>
+                            </div>
+                            <input type="number" class="qty-input" data-price="800" min="0" value="0" onchange="calculateTotal()">
+                        </div>
+
+                        <div class="box-menu-item">
+                            <img src="https://images.unsplash.com/photo-1610057099443-fce8c4d50f91?auto=format&fit=crop&w=150&q=80" alt="Tandoori" class="item-img">
+                            <div class="item-details">
+                                <div class="item-name-ja" data-name="タンドリーチキン">タンドリーチキン</div>
+                                <div class="item-name-ne">तन्दुरी चिकेन</div>
+                                <div class="item-price">¥650</div>
+                            </div>
+                            <input type="number" class="qty-input" data-price="650" min="0" value="0" onchange="calculateTotal()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. MIDDLE BOTTOM LONG BOX: Curry, Naan & Sets -->
+                <div class="box">
+                    <h3>🍛 カレー・ナン・カナセット (Curry & Rice Sets)</h3>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div>
+                            <div class="box-menu-item">
+                                <img src="https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=150&q=80" alt="Dalbhat" class="item-img">
+                                <div class="item-details">
+                                    <div class="item-name-ja" data-name="チキンカナセット">チキンカナセット</div>
+                                    <div class="item-name-ne">चिकेन खाना सेट</div>
+                                    <div class="item-price">¥1,100</div>
+                                </div>
+                                <input type="number" class="qty-input" data-price="1100" min="0" value="0" onchange="calculateTotal()">
+                            </div>
+
+                            <div class="box-menu-item">
+                                <img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=150&q=80" alt="Curry" class="item-img">
+                                <div class="item-details">
+                                    <div class="item-name-ja" data-name="バターチキンカレー">バターチキンカレー</div>
+                                    <div class="item-name-ne">बटर चिकेन करी</div>
+                                    <div class="item-price">¥850</div>
+                                </div>
+                                <input type="number" class="qty-input" data-price="850" min="0" value="0" onchange="calculateTotal()">
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="box-menu-item">
+                                <img src="https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=150&q=80" alt="Naan" class="item-img">
+                                <div class="item-details">
+                                    <div class="item-name-ja" data-name="プレーンナン">プレーンナン</div>
+                                    <div class="item-name-ne">प्लेन नान</div>
+                                    <div class="item-price">¥300</div>
+                                </div>
+                                <input type="number" class="qty-input" data-price="300" min="0" value="0" onchange="calculateTotal()">
+                            </div>
+
+                            <div class="box-menu-item">
+                                <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=150&q=80" alt="Cheese Naan" class="item-img">
+                                <div class="item-details">
+                                    <div class="item-name-ja" data-name="チーズナン">チーズナン</div>
+                                    <div class="item-name-ne">चिज नान</div>
+                                    <div class="item-price">¥550</div>
+                                </div>
+                                <input type="number" class="qty-input" data-price="550" min="0" value="0" onchange="calculateTotal()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 5. RIGHT BOX: Drinks -->
+            <div class="box">
+                <h3>🍺 お酒・ドリンク (Drinks & Beverages)</h3>
+
+                <div class="box-menu-item">
+                    <img src="https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=150&q=80" alt="Beer" class="item-img">
+                    <div class="item-details">
+                        <div class="item-name-ja" data-name="生ビール (アサヒ)">生ビール (アサヒ)</div>
+                        <div class="item-name-ne">ड्राफ्ट बियर</div>
+                        <div class="item-price">¥550</div>
+                    </div>
+                    <input type="number" class="qty-input" data-price="550" min="0" value="0" onchange="calculateTotal()">
+                </div>
+
+                <div class="box-menu-item">
+                    <img src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=150&q=80" alt="Highball" class="item-img">
+                    <div class="item-details">
+                        <div class="item-name-ja" data-name="角ハイボール">角ハイボール</div>
+                        <div class="item-name-ne">हाइबल</div>
+                        <div class="item-price">¥480</div>
+                    </div>
+                    <input type="number" class="qty-input" data-price="480" min="0" value="0" onchange="calculateTotal()">
+                </div>
+
+                <div class="box-menu-item">
+                    <img src="https://images.unsplash.com/photo-1570831739435-660143a4e5d3?auto=format&fit=crop&w=150&q=80" alt="Mango Lassi" class="item-img">
+                    <div class="item-details">
+                        <div class="item-name-ja" data-name="マンゴーラッシー">マンゴーラッシー</div>
+                        <div class="item-name-ne">म्याङ्गो लस्सी</div>
+                        <div class="item-price">¥400</div>
+                    </div>
+                    <input type="number" class="qty-input" data-price="400" min="0" value="0" onchange="calculateTotal()">
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Order Total & Submit Button -->
+        <div class="order-section">
+            <div class="total-price">合計 / Total: ¥<span id="total-display">0</span></div>
+            <button class="btn" onclick="sendToOwner()">注文を確定する / अर्डर पठाउनुहोस्</button>
+        </div>
+    </div>
+
+    <script>
+        function calculateTotal() {
+            let total = 0;
+            const inputs = document.querySelectorAll('.qty-input');
+            inputs.forEach(input => {
+                let qty = parseInt(input.value) || 0;
+                let price = parseInt(input.getAttribute('data-price'));
+                total += qty * price;
+            });
+            document.getElementById('total-display').textContent = total.toLocaleString();
+        }
+
+        function sendToOwner() {
+            const tableNum = document.getElementById('table-number').value;
+            const customerName = document.getElementById('customer-name').value;
+            const inputs = document.querySelectorAll('.qty-input');
+            
+            if (!tableNum || !customerName) {
+                alert("テーブル番号とお名前を入力してください")
+
+            }
+
+            let message = `🛎️ 【नयाँ टेबल अर्डर / NEW ORDER】\n`;
+            message += `━━━━━━━━━━━━━━━━━\n`;
+            message += `🪑 テーブル (TABLE): No. ${tableNum}\n`;
+            message += `👤 お名前 (NAME): ${customerName}\n`;
+            message += `━━━━━━━━━━━━━━━━━\n`;
+
+            let total = 0;
+            let hasItems = false;
+
+            inputs.forEach(input => {
+                let qty = parseInt(input.value) || 0;
+                if (qty > 0) {
+                    hasItems = true;
+                    let price = parseInt(input.getAttribute('data-price'));
+                    let itemName = input.parentElement.querySelector('.item-name-ja').getAttribute('data-name');
+                    message += `• ${itemName} x ${qty} = ¥${(qty * price).toLocaleString()}\n`;
+                    total += qty * price;
+                }
+            });
+
+            if (!hasItems) {
+                alert("商品を選んでください / कृपया कम्तिमा एउटा सामान छान्नुहोस्।");
+                return;
+            }
+
+            message += `━━━━━━━━━━━━━━━━━\n`;
+            message += `💰 合計 (TOTAL): ¥${total.toLocaleString()}`;
+            
+            let ownerMobile = "817022335872"; 
+            let finalUrl = `https://api.whatsapp.com/send?phone=${ownerMobile}&text=${encodeURIComponent(message)}`;
+            window.open(finalUrl, '_blank');
+        }
+    </script>
+</body>
+</html>

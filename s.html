@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G7 RESTAURANT & BAR</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Social Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="s.css">
+</head>
+<body>
+
+    <!-- 🟢 Status Badge (Top Left) -->
+    <div class="status-badge">
+        <span class="dot"></span> Open Now (営業中)
+    </div>
+
+    <!-- 🖼️ Top Right Corner Group Photo -->
+    <div class="top-right-photo">
+        <img src="group.jpg" alt="" onerror="this.style.display='none'">
+    </div>
+
+    <div class="main-card">
+        <header>
+            <span class="badge">EST. 2026</span>
+            <h1>G7 RESTAURANT & BAR</h1>
+            <p class="sub-title">おすすめ / Recommended</p>
+        </header>
+
+        <div class="description-box">
+            <p id="text">美味しい料理と最高のお酒：ネパールと日本の特別な料理と一緒に、最高のドリンクを贅沢に楽しめます。</p>
+            <p id="text2">स्वादिष्ट खाना र उत्कृष्ट पेय पदार्थ: यहाँ नेपाली र जापानी स्वादका विशेष परिकारहरूसँगै उत्कृष्ट पेय पदार्थहरूको मज्जा लिन सकिन्छ।</p>
+        </div>
+
+        <div class="menu-section">
+            <!-- 🏷️ Category Filter Buttons -->
+            <div class="category-filter">
+                <button class="filter-btn active" onclick="filterMenu('all', this)">All</button>
+                <button class="filter-btn" onclick="filterMenu('food', this)">Food</button>
+                <button class="filter-btn" onclick="filterMenu('drinks', this)">Drinks</button>
+            </div>
+
+            <h4>人気のメニュー</h4>
+            <div class="content-box">
+                <ul>
+                    <li data-category="food"><span>ラーメン ⭐</span> <small>¥800</small></li>
+                    <li data-category="food"><span>ネパール料理</span> <small>¥1200</small></li>
+                    <li data-category="food"><span>餃子</span> <small>¥600</small></li>
+                    <li data-category="drinks"><span>生ビール (Beer)</span> <small>¥500</small></li>
+                </ul>
+            </div>
+        </div>
+
+        <img id="photo" src="food.jpg" alt="Food Photo">
+
+        <div class="bottom-action">
+            <div class="action-buttons">
+              
+                <a href="g7.html" class="reserve-link">メニュー / Full Menu</a>
+
+                
+                <a href="tel:070-2233-5872" class="reserve-link">席を予約 / Book a Table</a>
+            </div>
+
+            <div class="search-container">
+                <input id="search-input" placeholder="メニュー名を入力...">
+                <button class="search-btn" onclick="checkMenu()">検索</button>
+            </div>
+
+            <h2 id="result"></h2>
+        </div>
+
+       
+        <div class="qr-container">
+            
+         
+            <div class="qr-box">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.tiktok.com/@g7resturent%26bar" alt="TikTok QR">
+                <div class="qr-info">
+                    <h3>TIKTOK</h3>
+                    <p>@g7resturent & bar</p>
+                </div>
+            </div>
+
+           
+            <div class="qr-box">
+              
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://g7restaurant.com/g7.html" alt="Menu QR">
+                <div class="qr-info">
+                    <h3>SCAN FOR FULL MENU</h3>
+                    <p>📞 070-2233-5872 | 📍 Oyama, Tochigi</p>
+                </div>
+            </div>
+
+            <div class="qr-box">
+             
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://g7restaurant.com/order.html" alt="Order QR">
+                <div class="qr-info">
+                    <h3>TABLE ORDER</h3>
+                    <p>✨ Scan to Order Online</p>
+                </div>
+            </div>
+
+            <!-- 4. YOUTUBE QR CODE -->
+            <div class="qr-box">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.youtube.com/@g7resturent%26bar" alt="YouTube QR">
+                <div class="qr-info">
+                    <h3>YOUTUBE</h3>
+                    <p>@g7resturent&bar</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="s.js"></script>
+</body>
+</html>
